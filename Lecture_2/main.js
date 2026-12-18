@@ -19,6 +19,30 @@ console.log(+func(2)(3)(5)); // 10
 console.log(+func(2)(3)(5)(20)(15)(15)(9)); // 69
 console.log(`func(2)(3)(5) = ${func(2)(3)(5)}`);
 
+///////////////////////
+// Версия с замыканием:
+function func1(firstArg) {
+  let result = firstArg;
+
+  function lol(nextArg) {
+    result += nextArg;
+    return lol;
+  }
+
+  lol.valueOf = () => result;
+  lol.toString = () => String(result);
+
+  return lol;
+}
+
+/*
+console.log(+func1(2)(3)(5)); // 10
+console.log(+func1(2)(3)(5)(20)(15)(15)(9)); // 69
+console.log(`func(2)(3)(5) = ${func1(2)(3)(5)}`);
+*/
+
+////////////////////////////////////////////////////////////////////////
+
 /*
 Task 2:
 Преобразовать строку в объект, разделяя свойства по точке.
@@ -43,6 +67,7 @@ function strToObj(str) {
   let obj = {};
   let current = obj;
   let words = str.split(".");
+
   for (let word of words) {
     current[word] = {};
     current = current[word];
