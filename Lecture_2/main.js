@@ -1,27 +1,11 @@
 /*
 Task 1:
-Сделать функцию, которая будет позволять вызывать себя последовательно для суммирования и/или при выводе и/или математической операции 
+Сделать функцию, которая будет позволять вызывать себя последовательно для 
+суммирования и/или при выводе и/или математической операции 
 вернёт конечный результат func(2)(3)(5) = 10
 */
-function func(x) {
-  func.result += x;
-  return func;
-}
 
-func.result = 0;
-func[Symbol.toPrimitive] = (goal) => {
-  const res = func.result;
-  func.result = 0;
-  return goal === "string" ? String(res) : res;
-};
-
-console.log(+func(2)(3)(5)); // 10
-console.log(+func(2)(3)(5)(20)(15)(15)(9)); // 69
-console.log(`func(2)(3)(5) = ${func(2)(3)(5)}`);
-
-///////////////////////
-// Версия с замыканием:
-function func1(firstArg) {
+function func(firstArg) {
   let result = firstArg;
 
   function lol(nextArg) {
@@ -35,11 +19,9 @@ function func1(firstArg) {
   return lol;
 }
 
-/*
-console.log(+func1(2)(3)(5)); // 10
-console.log(+func1(2)(3)(5)(20)(15)(15)(9)); // 69
-console.log(`func(2)(3)(5) = ${func1(2)(3)(5)}`);
-*/
+console.log(+func(2)(3)(5)); // 10
+console.log(+func(2)(3)(5)(20)(15)(15)(9)); // 69
+console.log(`func(2)(3)(5) = ${func(2)(3)(5)}`);
 
 ////////////////////////////////////////////////////////////////////////
 
